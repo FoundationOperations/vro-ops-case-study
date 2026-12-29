@@ -1,11 +1,30 @@
 # Vital Records Online (VRO) Ops engineering case study
 
-This repository is a new public case study describing engineering lessons from
+This public case study describes engineering lessons from
 an internally used private operations control system. It is not a sanitized
 copy of the application. Every sample, diagram, and decision record here was
 written for public review with fictional data.
 
 Published by Eric Diaz through Foundation Operations LLC.
+
+## Walkthrough · Who can update a record?
+
+In the [fictional authorization scenarios](samples/authorization-scenarios.json),
+the viewer owns the record but lacks permission to edit. The operator has
+that permission but can only edit records they own. Both checks matter.
+
+| Signed in | Role permits edits | Owns record | Policy decision |
+|---|---|---|---|
+| No | No | No | Deny |
+| Yes | No | Yes | Deny |
+| Yes | Yes | No | Deny |
+| Yes | Yes | Yes | **Allow** |
+
+The final row clears the example policy. A disabled write path can still
+stop the operation. An authorization decision alone cannot confirm that
+a change took effect.
+
+[Inspect the module registry](samples/module-registry.json) · [Explore the architecture](architecture.md)
 
 ## Scope
 
